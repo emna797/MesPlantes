@@ -1,0 +1,40 @@
+<div class="container">
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-striped">
+                <thead>
+                    <tr>
+                        <th>N°</th>
+                        <th>Id</th>
+                        <th>Nom</th>
+                        <th>Prix</th>
+                        <th>Date Création</th>
+                    </tr>
+                </thead>
+                @for (plante of plantes;track plante.idPlante;let index=$index; let nbr=$count;let first = $first;let
+                last=$last){
+
+                <tbody>
+                    <tr>
+                        <td>{{index+1}}</td>
+                        <td>{{plante.idPlante}}</td>
+                        <td>{{plante.nomPlante}}</td>
+                        <td>{{plante.prixPlante}}</td>
+                        <td>{{plante.dateAjout | date:'dd/MM/yyyy' }}</td>
+                        <td><a class="btn btn-danger" (click)="supprimerPlante(plante)">Supprimer</a></td>
+                        <td><a class="btn btn-success" [routerLink]="['/updatePlante',plante.idPlante]">Modifier</a>
+                        </td>
+                    </tr>
+                </tbody>
+                @if(last)
+                {
+                <h1>Nombre : {{nbr}}</h1>}
+                }
+                @empty {
+                <h1>Aucun produit trouvé !</h1>
+                }
+
+            </table>
+        </div>
+    </div>
+</div>
