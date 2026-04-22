@@ -1,0 +1,43 @@
+<div class="container">
+    <div class="col-sm-4 col-md-4 col-lg-4 mb-4">
+        <label>Familles </label>
+        <select class="form-control form-control-lg" id="idFam" name="idFam" [(ngModel)]="IdFamille"
+            (change)="onChange()">
+            @for(fam of familles;track fam.idFam)
+            {
+            <option value="{{fam.idFam}}"> {{fam.nomFam}} </option>
+            }
+        </select>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-body">
+            <table class="table table-striped">
+                <tr>
+                    <th>Id</th>
+                    <th>Nom</th>
+                    <th>Prix</th>
+                    <th>Date Création</th>
+                    <th>Famille</th>
+                </tr>
+                @for (plante of plantes; track plante.idPlante)
+                {
+                <tbody>
+                    <tr>
+                        <td>{{plante.idPlante}}</td>
+                        <td>{{plante.nomPlante}}</td>
+                        <td>{{plante.prixPlante}}</td>
+                        <td>{{plante.dateAjout | date:'dd/MM/yyyy'}}</td>
+
+                        @if(plante.famille){
+                        <td>{{plante.famille.nomFam}}</td> }
+                        @else {
+                        <td>PAS DE FAMILLE</td>
+                        }
+                    </tr>
+                </tbody>
+                }
+            </table>
+        </div>
+    </div>
+</div>

@@ -6,6 +6,7 @@ import { Plante } from '../model/plante.model';
 import { PlanteService } from '../services/plante-service';
 import { CommonModule } from '@angular/common';
 import { Router } from '@angular/router';
+import { Famille } from '../model/famille.model';
 
 @Component({
   selector: 'app-update-plante',
@@ -15,24 +16,36 @@ import { Router } from '@angular/router';
 })
 export class UpdatePlante implements OnInit {
   currentPlante = new Plante();
+  familles!: Famille[];
+  updatedFamId!: number;
+
   constructor(
     private activatedRoute: ActivatedRoute,
     private planteService: PlanteService,
     private router: Router,
   ) {}
+
   ngOnInit(): void {
-    //console.log(this.activatedRoute.snapshot.params['id']);
+    this.planteService.listeFamilles().subscribe((fams) => {
+      this.familles = fams._embedded.familles;
+      console.log(fams);
+    });
 
-    const id = Number(this.activatedRoute.snapshot.params['id']);
-    this.currentPlante = this.planteService.consulterPlante(id)!;
-
-    console.log(this.currentPlante);
+    this.planteService
+      .consulterPlante(this.activatedRoute.snapshot.params['id'])
+      .subscribe((plt) => {
+        this.currentPlante = plt;
+        this.updatedFamId = this.currentPlante.famille?.idFam!;
+      });
   }
+
   UpdatePlante() {
-    //console.log(this.currentPlante);
-    this.planteService.updateProduit(this.currentPlante);
-    this.router.navigate(['plantes']);
+    this.currentPlante.famille = this.familles.find((fam) => fam.idFam == this.updatedFamId)!;
+    this.planteService.updatePlante(this.currentPlante).subscribe((plt) => {
+      this.router.navigate(['plantes']);
+    });
   }
+
   formatDate(date?: Date): string {
     if (!date) return '';
     return new Date(date).toISOString().split('T')[0];

@@ -1,51 +1,74 @@
 import { Injectable } from '@angular/core';
+import { Famille } from '../model/famille.model';
 import { Plante } from '../model/plante.model';
-
+import { Observable } from 'rxjs';
+import { HttpClient, HttpHeaders } from '@angular/common/http';
+import { environment } from '../../environments/environment';
+import { FamilleWrapper } from '../model/FamilleWrapped.model';
+const httpOptions = {
+  headers: new HttpHeaders({ 'Content-Type': 'application/json' }),
+};
 @Injectable({
   providedIn: 'root',
 })
 export class PlanteService {
-  plantes: Plante[]; // tableau de plantes
+  apiURLFam: string = 'http://localhost:8082/plantes/fam';
+  plantes!: Plante[]; // tableau de plantes
+  familles!: Famille[];
   //plante!: Plante;
-  constructor() {
-    this.plantes = [
-      { idPlante: 1, nomPlante: 'Rose', prixPlante: 10.5, dateAjout: new Date('01/01/2022') },
-      { idPlante: 2, nomPlante: 'Lavande', prixPlante: 7.8, dateAjout: new Date('02/15/2023') },
-      { idPlante: 3, nomPlante: 'Jasmin', prixPlante: 12.3, dateAjout: new Date('03/10/2024') },
-    ];
-  }
+  constructor(private http: HttpClient) {}
 
   // retourner la liste des plantes
-  listePlantes(): Plante[] {
-    return this.plantes;
+  listePlante(): Observable<Plante[]> {
+    return this.http.get<Plante[]>(environment.apiURL);
   }
 
   // ajouter une plante
-  ajouterPlante(plante: Plante) {
+  /*ajouterPlante(plante: Plante) {
     this.plantes.push(plante);
+  }*/
+  ajouterPlante(plt: Plante): Observable<Plante> {
+    return this.http.post<Plante>(environment.apiURL, plt, httpOptions);
   }
-  supprimerProduit(plt: Plante) {
+  /*supprimerPlante(plt: Plante) {
     //supprimer le produit prod du tableau produits
     const index = this.plantes.indexOf(plt, 0);
     if (index > -1) {
       this.plantes.splice(index, 1);
     }
     //ou Bien
-    /*  this.plantes.forEach((cur, index) => { 
+    //  this.plantes.forEach((cur, index) => { 
         if(prod.idPlante === cur.idPlante) { 
               this.plantes.splice(index, 1);   
            } 
-     }); */
+     }); 
+  }*/
+  supprimerPlante(id: number) {
+    const url = `${environment.apiURL}/${id}`;
+    return this.http.delete(url, httpOptions);
   }
-  consulterPlante(id: number): Plante {
-    return this.plantes.find((p) => p.idPlante === id)!;
+  consulterPlante(id: number): Observable<Plante> {
+    const url = `${environment.apiURL}/${id}`;
+    return this.http.get<Plante>(url);
   }
-  updateProduit( plt: Plante){ 
-        //chercher le produit prod du tableau produits 
-      const index = this.plantes.indexOf(plt, 0); 
-        if (index > -1) { 
-          this.plantes.splice(index, 1); //supprimer l'ancien éléments 
-          this.plantes.splice(index,0,plt); // insérer le nouvel élément 
-               } 
-             }
+  updatePlante(plt: Plante): Observable<Plante> {
+    return this.http.put<Plante>(environment.apiURL, plt, httpOptions);
+  }
+  /*listeFamilles(): Observable<Famille[]> {
+    return this.http.get<Famille[]>(environment.apiURL + '/fam');
+  }*/
+  listeFamilles(): Observable<FamilleWrapper> {
+    return this.http.get<FamilleWrapper>(this.apiURLFam);
+  }
+  /*consulterFamille(id: number): Famille {
+    return this.familles.find((fam) => fam.idFam == id)!;
+  }*/
+  rechercherParFamille(idFam: number): Observable<Plante[]> {
+    const url = `${environment.apiURL}/plantFam/${idFam}`;
+    return this.http.get<Plante[]>(url);
+  }
+  rechercherParNom(nom: string): Observable<Plante[]> {
+    const url = `${environment.apiURL}/plantsByName/${nom}`;
+    return this.http.get<Plante[]>(url);
+  }
 }

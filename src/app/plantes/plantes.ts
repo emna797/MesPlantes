@@ -10,16 +10,26 @@ import { RouterLink } from '@angular/router';
   templateUrl: './plantes.html',
 })
 export class Plantes implements OnInit {
-  plantes?: Plante[];
-
+  //plantes?: Plante[];
+  plantes!: Plante[];
   constructor(private planteService: PlanteService) {}
 
   ngOnInit(): void {
-    this.plantes = this.planteService.listePlantes();
+    this.chargerPlantes();
   }
-  supprimerPlante(plt: Plante) {
-    //console.log(plt);
+
+  chargerPlantes() {
+    this.planteService.listePlante().subscribe((plt: Plante[]) => {
+      console.log(plt);
+      this.plantes = plt;
+    });
+  }
+  supprimerPlante(p: Plante) {
     let conf = confirm('Etes-vous sûr ?');
-    if (conf) this.planteService.supprimerProduit(plt);
+    if (conf)
+      this.planteService.supprimerPlante(p.idPlante!).subscribe(() => {
+        console.log('plante supprimé');
+        this.chargerPlantes();
+      });
   }
 }

@@ -4,7 +4,7 @@
     </div>
 
     <form>
-        <div class="col-sm-2">
+        <div readonly class="col-sm-2">
             <label>ID Plante</label>
             <input readonly type="text" [(ngModel)]="currentPlante.idPlante" name="idPlante" class="form-control">
         </div>
@@ -23,6 +23,14 @@
             <label>Date Ajout</label>
             <input type="date" [ngModel]="formatDate(currentPlante.dateAjout)"
                 (ngModelChange)="currentPlante.dateAjout = $event" name="dateAjout" class="form-control">
+        </div>
+        <div class="col-sm-4 col-md-4 col-lg-4">
+            <label>Famille</label>
+            <select class="form-control form-control-lg" id="idFam" name="idFam" [(ngModel)]="updatedFamId">
+                @for(fam of familles; track fam.idFam){
+                <option [value]="fam.idFam"> {{fam.nomFam}} </option>
+                }
+            </select>
         </div>
 
         <div class="mt-2">
