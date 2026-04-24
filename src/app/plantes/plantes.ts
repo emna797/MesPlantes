@@ -3,6 +3,7 @@ import { CommonModule } from '@angular/common';
 import { Plante } from '../model/plante.model';
 import { PlanteService } from '../services/plante-service';
 import { RouterLink } from '@angular/router';
+import { Auth } from '../services/auth';
 
 @Component({
   selector: 'app-plantes',
@@ -12,7 +13,10 @@ import { RouterLink } from '@angular/router';
 export class Plantes implements OnInit {
   //plantes?: Plante[];
   plantes!: Plante[];
-  constructor(private planteService: PlanteService) {}
+  constructor(
+    private planteService: PlanteService,
+    public authService: Auth
+  ) {}
 
   ngOnInit(): void {
     this.chargerPlantes();

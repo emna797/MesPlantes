@@ -2,11 +2,12 @@
     <div class="card shadow mb-4">
         <div class="card-body">
 
-            <div *ngIf="plantes.length === 0">
-                <h1>Aucun plante trouvé !</h1>
-            </div>
+            @if (plantes.length === 0) {
+            <h1>Aucune plante trouvée !</h1>
+            }
 
-            <table class="table table-striped" *ngIf="plantes.length > 0">
+            @if (plantes.length > 0) {
+            <table class="table table-striped">
                 <thead>
                     <tr>
                         <th>N°</th>
@@ -15,18 +16,26 @@
                         <th>Prix</th>
                         <th>Date Création</th>
                         <th>Famille</th>
+                        <th></th>
+                        <th></th>
                     </tr>
                 </thead>
 
+                @for (plante of plantes; track plante.idPlante; let i = $index) {
                 <tbody>
-                    <tr *ngFor="let plante of plantes; let i = index">
+                    <tr>
                         <td>{{ i + 1 }}</td>
                         <td>{{ plante.idPlante }}</td>
                         <td>{{ plante.nomPlante }}</td>
                         <td>{{ plante.prixPlante }}</td>
                         <td>{{ plante.dateAjout | date:'dd/MM/yyyy' }}</td>
-                        <td>{{ plante.famille?.nomFam }}</td>
 
+                        @if (plante.famille) {
+                        <td>{{ plante.famille.nomFam }}</td>
+                        } @else {
+                        <td>Pas de famille</td>
+                        }
+                        @if(authService.isAdmin()) {
                         <td>
                             <a class="btn btn-danger" (click)="supprimerPlante(plante)">
                                 Supprimer
@@ -37,11 +46,13 @@
                             <a class="btn btn-success" [routerLink]="['/updatePlante', plante.idPlante]">
                                 Modifier
                             </a>
-                        </td>
+                        </td>}
                     </tr>
                 </tbody>
+                }
 
             </table>
+            }
 
         </div>
     </div>
