@@ -7,7 +7,9 @@ import { planteGuard } from './plante-guard';
 import { Plantes } from './plantes/plantes';
 import { RechercheParFamille } from './recherche-par-famille/recherche-par-famille';
 import { RechercheParNom } from './recherche-par-nom/recherche-par-nom';
+import { Register } from './register/register';
 import { UpdatePlante } from './update-plante/update-plante';
+import { VerifEmail } from './verif-email/verif-email';
 
 export const routes: Routes = [
   { path: 'plantes', component: Plantes },
@@ -18,5 +20,7 @@ export const routes: Routes = [
   { path: 'listeFamilles', component: ListeFamilles },
   { path: 'login', component: Login },
   { path: 'app-forbidden', component: Forbidden },
+  { path: 'register', component: Register },
+  { path: 'verifEmail', component: VerifEmail },
   { path: '', redirectTo: 'plantes', pathMatch: 'full' },
 ];

@@ -16,6 +16,7 @@
                         <th>Prix</th>
                         <th>Date Création</th>
                         <th>Famille</th>
+                        <th>Image</th>
                         <th></th>
                         <th></th>
                     </tr>
@@ -35,6 +36,9 @@
                         } @else {
                         <td>Pas de famille</td>
                         }
+                        <td><img class="card-img-top img-responsive"
+                                src="{{apiurl+'/image/loadfromFS/'+plante.idPlante}}" style=" height :50px;width:100px">
+                        </td>
                         @if(authService.isAdmin()) {
                         <td>
                             <a class="btn btn-danger" (click)="supprimerPlante(plante)">

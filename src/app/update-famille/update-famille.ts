@@ -19,6 +19,7 @@ export class UpdateFamille implements OnInit {
   ajout: boolean=true;
   @Output()
   familleUpdated = new EventEmitter<Famille>();
+  
 
   constructor() {}
   ngOnInit(): void {
